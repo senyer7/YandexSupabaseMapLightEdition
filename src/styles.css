@@ -1,0 +1,266 @@
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Montserrat:wght@300;400;600&display=swap");
+
+:root {
+  --bg: #f7f7fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --danger: #e11d48;
+  --secondary: #64748b;
+  --radius: 12px;
+  --shadow: 0 6px 18px rgba(16, 24, 40, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+html,
+#root {
+  height: 100%;
+  margin: 0;
+  font-family: "Montserrat", system-ui, Arial, sans-serif;
+  background: var(--bg);
+}
+
+/* ---------- LAYOUT ---------- */
+
+.app-root {
+  max-width: 1200px;
+  margin: 28px auto;
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.header h1 {
+  font-family: "Unbounded", "Montserrat", sans-serif;
+  margin: 0;
+  font-size: 26px;
+}
+
+.tag {
+  color: var(--muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-badge {
+  background: #fff;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  box-shadow: var(--shadow);
+}
+
+/* GRID */
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 20px;
+}
+
+.left-panel,
+.right-panel {
+  background: var(--card);
+  padding: 18px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.right-panel {
+  min-height: 520px;
+}
+
+/* ---------- BUTTONS ---------- */
+
+.btn {
+  background: var(--accent);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 0;
+  cursor: pointer;
+  font-family: "Unbounded", sans-serif;
+  font-weight: 600;
+  transition: 0.18s;
+  font-size: 14px;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.btn:active {
+  transform: translateY(0px);
+  box-shadow: none;
+}
+
+.btn.secondary {
+  background: var(--secondary);
+}
+
+.btn.danger {
+  background: var(--danger);
+}
+
+.btn.small {
+  padding: 7px 12px;
+}
+
+/* ---------- FORMS ---------- */
+
+.entry-form label,
+.auth-form label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.entry-form input,
+.entry-form textarea,
+.auth-form input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #e6e6ee;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.entry-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.coords {
+  display: flex;
+  gap: 10px;
+}
+
+.coords label {
+  flex: 1;
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* ---------- LIST OF ENTRIES ---------- */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 12px;
+  max-height: 420px;
+  overflow: auto;
+  padding-right: 6px;
+}
+
+.entry {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ececf4;
+  background: linear-gradient(180deg, #ffffff, #fafaff);
+}
+
+.entry h3 {
+  margin: 0 0 6px 0;
+}
+
+.meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.coords-inline {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.edit-input,
+.edit-textarea {
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #dcdce5;
+  margin-bottom: 8px;
+}
+
+.edit-textarea {
+  min-height: 70px;
+  resize: vertical;
+}
+
+/* ---------- AUTH ---------- */
+
+.auth-card {
+  background: #fff;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #e6e6ee;
+}
+
+.auth-row {
+  margin-top: 12px;
+}
+
+/* ---------- MAP ---------- */
+
+.map-wrap {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.map-container {
+  flex: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  min-height: 480px;
+}
+
+.no-key {
+  padding: 20px;
+  color: var(--muted);
+}
+
+/* ---------- FOOTER ---------- */
+
+.footer {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ---------- ADAPTIVE ---------- */
+
+@media (max-width: 880px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+}
